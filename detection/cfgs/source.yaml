@@ -1,0 +1,7 @@
+MODEL:
+  NAME: mobilenet
+  ADAPTATION: source
+DATA_DIR: ./data/val2017
+ANNOTATIONS: ./data/annotations/instances_val2017.json
+TEST:
+  BATCH_SIZE: 1
