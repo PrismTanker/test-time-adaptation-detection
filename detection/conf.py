@@ -109,9 +109,9 @@ _CFG_DEFAULT.freeze()
 
 def assert_and_infer_cfg():
     """Checks config values invariants."""
-    if cfg.MODEL.ADAPTATION != "source":
-        raise ValueError(f"Unknown detection adaptation method: {cfg.MODEL.ADAPTATION}")
-    if cfg.TEST.BATCH_SIZE < 1 or cfg.TEST.WORKERS < 0:
+    if cfg.METHOD.TYPE != "source":
+        raise ValueError(f"Unknown detection adaptation method: {cfg.METHOD.TYPE}")
+    if cfg.TEST.BATCH_SIZE < 1 or cfg.DATASET.WORKERS < 0:
         raise ValueError("BATCH_SIZE must be positive and WORKERS must be non-negative")
 
 
@@ -174,7 +174,7 @@ def load_cfg_from_args(description="Config options."):
     log_dest = os.path.basename(args.cfg_file)
     log_dest = log_dest.replace('.yaml', '_{}.txt'.format(current_time))
 
-    cfg.EXP_NAME = increment_path(cfg.SAVE_DIR, cfg.EXP_NAME or cfg.MODEL.ADAPTATION)
+    cfg.EXP_NAME = increment_path(cfg.SAVE_DIR, cfg.EXP_NAME or cfg.METHOD.TYPE)
     cfg.SAVE_DIR = os.path.join(cfg.SAVE_DIR, cfg.EXP_NAME)
     cfg.LOG_TIME, cfg.LOG_DEST = current_time, log_dest
     cfg.freeze()

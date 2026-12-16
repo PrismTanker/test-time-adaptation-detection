@@ -1,0 +1,9 @@
+MODEL:
+  NAME: yolo26m
+METHOD:
+  TYPE: source
+DATASET:
+  DATA_DIR: ./data/val2017
+  ANNOTATIONS: ./data/annotations/instances_val2017.json
+TEST:
+  BATCH_SIZE: 1

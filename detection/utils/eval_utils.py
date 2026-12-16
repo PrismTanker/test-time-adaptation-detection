@@ -49,6 +49,6 @@ def evaluate_sequence(predict, loader, device, output, save_predictions):
     evaluator.evaluate()
     evaluator.accumulate()
     evaluator.summarize()
-    names = ("AP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large",
+    names = ("AP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large", # TODO move to constant
              "AR1", "AR10", "AR100", "AR_small", "AR_medium", "AR_large")
     return dict(zip(names, evaluator.stats.tolist()))

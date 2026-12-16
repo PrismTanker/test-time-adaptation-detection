@@ -59,7 +59,7 @@ def main(description="Detection evaluation."):
         (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
         run.log(metrics)
         logger.info("Final bbox AP for complete sequence: %s   AP = %.4f",
-                    cfg.ANNOTATIONS, metrics["AP"])
+                    cfg.DATASET.ANNOTATIONS, metrics["AP"])
 
 
 if __name__ == "__main__":
